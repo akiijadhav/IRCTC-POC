@@ -22,7 +22,7 @@ export default function Home() {
         className="relative z-10 flex items-center justify-between px-8 py-4 max-w-5xl mx-auto">
         <div className="flex items-center gap-2">
           <span className="text-xl">🚆</span>
-          <span className="font-semibold text-sm tracking-tight">RailAI</span>
+          <span className="font-semibold text-sm tracking-tight">IRCTC Assistant</span>
         </div>
         <div className="flex items-center gap-6">
           <span style={{ color: '#52525b', fontSize: 13 }}>Indian Railways · POC</span>
