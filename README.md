@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IRCTC Booking Assistant — POC
 
-## Getting Started
+An AI-powered train ticket booking assistant for Indian Railways, built as a proof-of-concept. Users interact with a floating chat widget that guides them from route search to confirmed booking entirely within a conversation.
 
-First, run the development server:
+## Demo flow
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. Fill the search form (origin, destination, date, passengers)
+2. AI validates the route via Claude, then searches for trains
+3. Browse train cards with class-wise availability and fares
+4. Select a class — AI collects passenger details via chat
+5. Booking confirmed — PNR ticket card appears in the chat
+
+## Tech stack
+
+| Layer | Tech |
+|---|---|
+| Framework | Next.js 15 (App Router) |
+| AI / Orchestration | Claude Sonnet 4.6 + LangGraph |
+| Session store | Upstash Redis |
+| UI | Tailwind CSS v4 + shadcn/ui |
+| Language | TypeScript |
+
+## Key features
+
+- **AI route validation** — Claude checks both stations are real Indian Railways stops before searching
+- **Day-of-week awareness** — trains not running on the selected date are marked and blocked
+- **Multi-passenger chat** — collects name, age, and berth preference for each traveller naturally
+- **Session isolation** — each page load starts a fresh session; no stale bookings across tabs
+- **Prompt injection guard** — sanitises user input and resists persona-hijacking attempts
+
+## Project structure
+
+```
+app/
+  page.tsx              # Landing page
+  api/chat/route.ts     # POST /api/chat — session + graph orchestration
+components/
+  ChatWidget/           # Floating chat UI (widget, messages, forms, cards)
+lib/
+  agent/
+    graph.ts            # LangGraph StateGraph definition
+    nodes.ts            # Claude-powered nodes (validate, search, collect, book)
+    state.ts            # BookingState type
+  redis.ts              # Upstash session helpers
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Install dependencies
+pnpm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Set environment variables (copy and fill in)
+cp .env.example .env.local
 
-## Learn More
+# Start dev server
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000) and click the train icon bottom-right.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+ANTHROPIC_API_KEY=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+```
