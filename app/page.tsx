@@ -496,7 +496,7 @@ export default function Home() {
       {/* Footer */}
       <footer style={{ borderTop: '1px solid rgba(255,255,255,0.07)', textAlign: 'center', padding: '24px 32px' }}>
         <span style={{ fontSize: 12, color: '#3f3f46' }}>
-          RailAI POC · Demonstration only · Not affiliated with IRCTC
+          IRCTC Assistant POC · Demonstration only · Not affiliated with IRCTC
         </span>
       </footer>
 
